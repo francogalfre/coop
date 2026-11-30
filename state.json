@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "cursor": "2026-11-30T22:39:32.035869+00:00",
+  "is_vaccinated": true,
+  "seen_groups": [],
+  "remembered_findings": [
+    {
+      "id": "3933a50a6eb8fc7f",
+      "source": "greptile",
+      "pull_request_number": 3,
+      "url": "https://github.com/francogalfre/coop/pull/3#discussion_r3927365230",
+      "problem": "A stale-session sweep that filters only by the pre-selected ids can end a session that emitted a new event in the meantime, closing viewers while the CLI keeps producing events.",
+      "severity": "high",
+      "created_at": "2026-09-03T18:12:49Z"
+    },
+    {
+      "id": "b2c899d82e11e115",
+      "source": "greptile",
+      "pull_request_number": 3,
+      "url": "https://github.com/francogalfre/coop/pull/3#discussion_r3927365240",
+      "problem": "When emitting the synthetic end event fails, rows are already marked ended, so later sweeps skip them and viewers and timelines can be left without a terminal state.",
+      "severity": "high",
+      "created_at": "2026-09-03T18:12:49Z"
+    },
+    {
+      "id": "bbf0507d2b71d73d",
+      "source": "human",
+      "pull_request_number": 3,
+      "url": "https://github.com/francogalfre/coop/pull/3#issuecomment-5530305524",
+      "problem": "This is an author reply reporting that both P1 issues were fixed by reworking the sweep into a conditional single-row update and per-row end emission, with a new regression test.",
+      "severity": "low",
+      "created_at": "2026-09-03T18:30:09Z"
+    },
+    {
+      "id": "8b55e1c11a7f7ff8",
+      "source": "greptile",
+      "pull_request_number": 3,
+      "url": "https://github.com/francogalfre/coop/pull/3#discussion_r3927524197",
+      "problem": "A lock-ordering race lets the sweep mark a session ended just before a queued append inserts a fresh event, so viewers close a session that is still active.",
+      "severity": "high",
+      "created_at": "2026-09-03T18:32:46Z"
+    },
+    {
+      "id": "7be46c3455b11401",
+      "source": "greptile",
+      "pull_request_number": 3,
+      "url": "https://github.com/francogalfre/coop/pull/3#discussion_r3927524204",
+      "problem": "If appending the terminal event fails after the row is marked ended, the failure is only logged, so the end event is never persisted or broadcast and viewers still see the session as live.",
+      "severity": "high",
+      "created_at": "2026-09-03T18:32:46Z"
+    },
+    {
+      "id": "3ae520476bd552b2",
+      "source": "greptile",
+      "pull_request_number": 4,
+      "url": "https://github.com/francogalfre/coop/pull/4#discussion_r3927631680",
+      "problem": "The README quick start tells users to run attach without stating the required project flag or login step, so the command fails instead of starting a session.",
+      "severity": "medium",
+      "created_at": "2026-09-03T18:46:13Z"
+    },
+    {
+      "id": "8837e0ac251587ab",
+      "source": "greptile",
+      "pull_request_number": 4,
+      "url": "https://github.com/francogalfre/coop/pull/4#discussion_r3927631685",
+      "problem": "The architecture doc wrongly says blocking works via exit code 2, while the implemented HTTP hook blocks through a JSON deny response, steering contributors toward a mechanism that fails open.",
+      "severity": "medium",
+      "created_at": "2026-09-03T18:46:13Z"
+    },
+    {
+      "id": "b9df39dde47b9633",
+      "source": "greptile",
+      "pull_request_number": 4,
+      "url": "https://github.com/francogalfre/coop/pull/4#discussion_r3927631692",
+      "problem": "The deployment guide omits that the replacement proxy must route specific paths to the relay and everything else to the web service, so a single-upstream config breaks part of the system.",
+      "severity": "medium",
+      "created_at": "2026-09-03T18:46:13Z"
+    },
+    {
+      "id": "2d038d6780bb400a",
+      "source": "ci",
+      "pull_request_number": 4,
+      "url": "https://github.com/francogalfre/coop/actions/runs/34603421338/job/103275998127",
+      "problem": "A CI job failed, exiting with a non-zero status.",
+      "severity": "high",
+      "created_at": "2026-09-11T13:18:06Z"
+    }
+  ],
+  "tracked_rules": []
+}
