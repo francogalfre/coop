@@ -1,0 +1,8 @@
+version: 1
+supported_agents: [claude_code]
+frequency_in_days: 7
+model_provider: openrouter
+model_preset: balanced
+budget_in_dollars_per_run: 1
+is_trial_enabled: false
+is_dry_run: false
